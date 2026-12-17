@@ -2,7 +2,6 @@ local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
 local RunService = game:GetService("RunService")
-local SoundService = game:GetService("SoundService")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -18,27 +17,12 @@ local CODES = {
 	{ code = "THEONE", rewardRu = "5 Lucky Move Spins", rewardEn = "5 Lucky Move Spins" },
 }
 
-local STYLE_CARDS = {
-	{
-		nameRu = "Эль Топтуро (Godly)",
-		nameEn = "El Topturo (Godly)",
-		statsRu = "Удар S | Мощь A | Скорость A | Оборона A | Ноги C | Борьба B | Защита ТД S | Земля B | Сабмишены B | Подбородок A",
-		statsEn = "Striking S | Power A | Speed A | Defense A | Kicks C | Wrestling B | TD Def S | Ground B | Subs B | Chin A",
-	},
-	{
-		nameRu = "Футуристический (Legendary)",
-		nameEn = "Futuristic (Legendary)",
-		statsRu = "Удар A | Мощь B | Скорость A | Оборона A | Ноги A | Борьба C | Защита ТД A | Земля C | Сабмишены C | Подбородок B",
-		statsEn = "Striking A | Power B | Speed A | Defense A | Kicks A | Wrestling C | TD Def A | Ground C | Subs C | Chin B",
-	},
-}
-
 local STYLES_INFO = {
-	{ tier = "S", rarity = "Unique", chanceRu = "0,01 %", chanceEn = "0.01%", list = { "Taekwondo Master" } },
-	{ tier = "A", rarity = "Secret", chanceRu = "0,5 %", chanceEn = "0.5%", list = { "Black Belt", "The Notable", "The Ruffian", "Iron Knuckles" } },
-	{ tier = "B", rarity = "Godly", chanceRu = "4 %", chanceEn = "4%", list = { "The Eagle", "The Sniper", "El Topturo", "The Veteran", "Stone Hands" } },
-	{ tier = "C", rarity = "Legendary", chanceRu = "40 %", chanceEn = "40%", list = { "Power Puncher", "Slugger", "Philly Shell", "The Dragon", "One Punch" } },
-	{ tier = "D", rarity = "Rare", chanceRu = "55,5 %", chanceEn = "55.5%", list = { "Boxer", "Wrestler", "Muay Thai", "Kickboxer", "Brawler", "Grappler" } },
+	{ rarity = "Secret", chance = "0.5%", descRu = "Редчайшие стили (гарант на 100 крутках)", descEn = "Rarest styles (pity at 100 spins)" },
+	{ rarity = "Godly", chance = "4%", descRu = "Топовый тир (гарант Godly+ на 50 крутках)", descEn = "Top tier (Godly+ pity at 50 spins)" },
+	{ rarity = "Legendary", chance = "40%", descRu = "Основной сильный пул из 21 стиля", descEn = "Core strong pool across 21 styles" },
+	{ rarity = "Rare", chance = "55.5%", descRu = "Базовые стили для старта", descEn = "Starter baseline styles" },
+	{ rarity = "Unique", chance = "Special", descRu = "Taekwondo Master (отдельная категория)", descEn = "Taekwondo Master (separate category)" },
 }
 
 local CONTROLS_INFO = {
@@ -57,37 +41,35 @@ local THEMES = {
 	{
 		nameRu = "Розовый",
 		nameEn = "Pink",
-		bg = Color3.fromRGB(22, 11, 21),
-		sidebar = Color3.fromRGB(30, 15, 29),
-		panel = Color3.fromRGB(40, 20, 38),
-		panelAlt = Color3.fromRGB(56, 28, 52),
-		accent = Color3.fromRGB(255, 98, 178),
-		accentSoft = Color3.fromRGB(255, 192, 226),
-		stroke = Color3.fromRGB(255, 134, 198),
+		bg = Color3.fromRGB(26, 14, 24),
+		panel = Color3.fromRGB(42, 22, 38),
+		panelAlt = Color3.fromRGB(54, 28, 49),
+		accent = Color3.fromRGB(255, 102, 178),
+		accentSoft = Color3.fromRGB(255, 184, 220),
+		stroke = Color3.fromRGB(255, 134, 196),
 	},
 	{
 		nameRu = "Пурпурный",
 		nameEn = "Magenta",
-		bg = Color3.fromRGB(20, 10, 28),
-		sidebar = Color3.fromRGB(28, 14, 38),
-		panel = Color3.fromRGB(38, 19, 50),
-		panelAlt = Color3.fromRGB(54, 27, 68),
-		accent = Color3.fromRGB(222, 70, 198),
-		accentSoft = Color3.fromRGB(244, 170, 234),
+		bg = Color3.fromRGB(24, 13, 30),
+		panel = Color3.fromRGB(40, 20, 50),
+		panelAlt = Color3.fromRGB(52, 26, 66),
+		accent = Color3.fromRGB(224, 72, 198),
+		accentSoft = Color3.fromRGB(244, 166, 232),
 		stroke = Color3.fromRGB(234, 114, 214),
 	},
 	{
 		nameRu = "Розовое золото",
 		nameEn = "Rose Gold",
-		bg = Color3.fromRGB(26, 16, 20),
-		sidebar = Color3.fromRGB(36, 22, 27),
-		panel = Color3.fromRGB(46, 28, 35),
-		panelAlt = Color3.fromRGB(64, 39, 48),
+		bg = Color3.fromRGB(30, 19, 23),
+		panel = Color3.fromRGB(48, 30, 36),
+		panelAlt = Color3.fromRGB(62, 39, 46),
 		accent = Color3.fromRGB(244, 143, 156),
-		accentSoft = Color3.fromRGB(255, 208, 216),
-		stroke = Color3.fromRGB(248, 168, 180),
+		accentSoft = Color3.fromRGB(255, 202, 210),
+		stroke = Color3.fromRGB(248, 166, 178),
 	},
 }
+
 local TEXT = {
 	ru = {
 		title = "Realistic Ragdoll MMA",
@@ -96,52 +78,32 @@ local TEXT = {
 			codes = "Коды",
 			styles = "Стили",
 			pity = "Гарант",
-			stats = "Сессия",
 			controls = "Клавиши",
 			career = "Карьера",
-			notes = "Заметки",
 			settings = "Настройки",
 			credits = "Авторы",
 		},
 		copy = "Копия",
-		copyAllUnused = "Копировать все",
-		copiedToast = "Скопировано: ",
-		noUnusedToast = "Все коды отмечены использованными",
-		hideUsedOn = "Скрыть юзанные: Да",
-		hideUsedOff = "Скрыть юзанные: Нет",
+		copied = "Скопировано",
 		used = "Использован",
 		notUsed = "Не юзал",
-		searchStyle = "Поиск стиля или редкости...",
-		testRoll = "Тест-крутка",
-		lastRoll = "Выпало: ",
 		godlyTitle = "Гарант Godly+ (из 50)",
 		secretTitle = "Гарант Secret (из 100)",
-		winsLbl = "Победы",
-		lossesLbl = "Поражения",
-		koLbl = "Нокауты (KO)",
-		winrateLbl = "Винрейт сессии: ",
-		resetSession = "Сброс сессии",
+		plusOne = "+1",
+		reset = "Сброс",
 		careerTitle = "Победы до Hard и Ranked (из 30)",
 		careerReady = "Порог 30 побед достигнут",
 		careerLeft = "Осталось побед: ",
-		notesHint = "Запиши сюда комбо, тайминги уклонов или нужные приёмы...",
-		clearNotes = "Очистить заметки",
 		langLabel = "Язык меню",
 		themeLabel = "Цвет меню",
-		sizeLabel = "Размер окна",
-		sizeStd = "Обычный",
-		sizeCompact = "Компактный",
 		keyLabel = "Клавиша скрытия",
-		alphaLabel = "Прозрачность фона",
 		snowLabel = "Снежинки в меню",
-		soundLabel = "Звук кликов",
 		on = "Вкл",
 		off = "Выкл",
 		pressKey = "Нажми клавишу...",
-		reset = "Сброс",
 		creditsLines = {
 			"Gemini 4 Hydrogen — code & UI architecture",
-			"6trollaka7 (TikTok) — 78 followers",
+			"6trollaka7 (TikTok) — 90 followers на 17.12.2026",
 			"cho_nax4 (Roblox) — creator & testing",
 			"and many others / и многие другие",
 		},
@@ -153,49 +115,29 @@ local TEXT = {
 			codes = "Codes",
 			styles = "Styles",
 			pity = "Pity",
-			stats = "Session",
 			controls = "Controls",
 			career = "Career",
-			notes = "Notes",
 			settings = "Settings",
 			credits = "Credits",
 		},
 		copy = "Copy",
-		copyAllUnused = "Copy All",
-		copiedToast = "Copied: ",
-		noUnusedToast = "All codes are marked as used",
-		hideUsedOn = "Hide Used: On",
-		hideUsedOff = "Hide Used: Off",
+		copied = "Copied",
 		used = "Used",
 		notUsed = "Unused",
-		searchStyle = "Search style or rarity...",
-		testRoll = "Test Roll",
-		lastRoll = "Rolled: ",
 		godlyTitle = "Godly+ Pity (out of 50)",
 		secretTitle = "Secret Pity (out of 100)",
-		winsLbl = "Wins",
-		lossesLbl = "Losses",
-		koLbl = "Knockouts (KO)",
-		winrateLbl = "Session Winrate: ",
-		resetSession = "Reset Session",
+		plusOne = "+1",
+		reset = "Reset",
 		careerTitle = "Wins for Hard & Ranked (out of 30)",
 		careerReady = "30 wins milestone reached",
 		careerLeft = "Wins remaining: ",
-		notesHint = "Write your combos, slip timings, or target moves here...",
-		clearNotes = "Clear Notes",
 		langLabel = "Menu Language",
 		themeLabel = "Menu Color",
-		sizeLabel = "Window Size",
-		sizeStd = "Standard",
-		sizeCompact = "Compact",
 		keyLabel = "Toggle Keybind",
-		alphaLabel = "Background Opacity",
 		snowLabel = "Menu Snowflakes",
-		soundLabel = "Click Sound",
 		on = "On",
 		off = "Off",
 		pressKey = "Press any key...",
-		reset = "Reset",
 		creditsLines = {
 			"Gemini 4 Hydrogen — code & UI architecture",
 			"6trollaka7 (TikTok) — 78 followers",
@@ -205,69 +147,21 @@ local TEXT = {
 	},
 }
 
-local TAB_ORDER = { "codes", "styles", "pity", "stats", "controls", "career", "notes", "settings", "credits" }
-local BG_TRANSPARENCIES = { 0, 0.08, 0.16, 0.25 }
+local TAB_ORDER = { "codes", "styles", "pity", "controls", "career", "settings", "credits" }
 
 local state = {
 	lang = "ru",
 	themeIndex = 1,
 	activeTab = "codes",
-	compact = false,
 	toggleKey = Enum.KeyCode.RightShift,
 	waitingForKey = false,
 	hidden = false,
 	snowEnabled = true,
-	soundEnabled = true,
-	hideUsedCodes = false,
-	bgAlphaIndex = 1,
 	usedCodes = {},
-	styleFilter = "",
-	lastRollText = "",
 	godlyPity = 0,
 	secretPity = 0,
 	careerWins = 0,
-	sessionWins = 0,
-	sessionLosses = 0,
-	sessionKOs = 0,
-	notesText = "",
-	timerRunning = false,
-	timerElapsed = 0,
 }
-
-local rng = Random.new()
-local function rollStyleOnce()
-	state.godlyPity = state.godlyPity + 1
-	state.secretPity = state.secretPity + 1
-
-	local chosenTier
-	if state.secretPity >= 100 then
-		chosenTier = STYLES_INFO[2]
-		state.secretPity = 0
-		state.godlyPity = 0
-	elseif state.godlyPity >= 50 then
-		chosenTier = STYLES_INFO[3]
-		state.godlyPity = 0
-	else
-		local r = rng:NextNumber(0, 100.01)
-		if r <= 0.01 then
-			chosenTier = STYLES_INFO[1]
-		elseif r <= 0.51 then
-			chosenTier = STYLES_INFO[2]
-			state.secretPity = 0
-			state.godlyPity = 0
-		elseif r <= 4.51 then
-			chosenTier = STYLES_INFO[3]
-			state.godlyPity = 0
-		elseif r <= 44.51 then
-			chosenTier = STYLES_INFO[4]
-		else
-			chosenTier = STYLES_INFO[5]
-		end
-	end
-
-	local pick = chosenTier.list[rng:NextInteger(1, #chosenTier.list)]
-	return "[" .. chosenTier.tier .. " • " .. chosenTier.rarity .. "] " .. pick
-end
 local function addCorner(parent, radius)
 	local c = Instance.new("UICorner")
 	c.CornerRadius = UDim.new(0, radius)
@@ -284,28 +178,13 @@ local function addStroke(parent, color, thickness, transparency)
 	return s
 end
 
-local clickSound = Instance.new("Sound")
-clickSound.Name = "RRMMA_Click_V3"
-clickSound.SoundId = "rbxassetid://6895079853"
-clickSound.Volume = 0.22
-clickSound.Parent = SoundService
-
-local function playClick()
-	if state.soundEnabled then
-		pcall(function()
-			clickSound:Play()
-		end)
-	end
-end
-
 local function attachPressAnim(btn)
 	local scale = Instance.new("UIScale")
 	scale.Scale = 1
 	scale.Parent = btn
 
 	btn.MouseButton1Down:Connect(function()
-		playClick()
-		TweenService:Create(scale, TweenInfo.new(0.07, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 0.94 }):Play()
+		TweenService:Create(scale, TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 0.93 }):Play()
 	end)
 	btn.MouseButton1Up:Connect(function()
 		TweenService:Create(scale, TweenInfo.new(0.16, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
@@ -316,52 +195,25 @@ local function attachPressAnim(btn)
 end
 
 local gui = Instance.new("ScreenGui")
-gui.Name = "RRMMA_PremiumMenu_V3"
+gui.Name = "RRMMA_PremiumMenu"
 gui.ResetOnSpawn = false
 gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 gui.Parent = playerGui
 
-local function getMenuSize()
-	if state.compact then
-		return 520, 340
-	end
-	return 620, 405
-end
+local MENU_W, MENU_H = 510, 360
 
-local initW, initH = getMenuSize()
 local main = Instance.new("Frame")
 main.Name = "MainFrame"
-main.Size = UDim2.fromOffset(initW, initH)
-main.Position = UDim2.new(0.5, -initW / 2, 0.5, -initH / 2)
+main.Size = UDim2.fromOffset(MENU_W, MENU_H)
+main.Position = UDim2.new(0.5, -MENU_W / 2, 0.5, -MENU_H / 2)
 main.ClipsDescendants = true
 main.Active = true
 main.Draggable = true
 main.Parent = gui
 addCorner(main, 18)
+local mainStroke = addStroke(main, THEMES[1].stroke, 1.5, 0.22)
 
-local responsiveScale = Instance.new("UIScale")
-responsiveScale.Parent = main
-
-local function updateResponsiveScale()
-	local cam = workspace.CurrentCamera
-	if not cam then
-		return
-	end
-	local w, h = getMenuSize()
-	local vp = cam.ViewportSize
-	local sx = (vp.X - 24) / w
-	local sy = (vp.Y - 24) / h
-	responsiveScale.Scale = math.clamp(math.min(sx, sy, 1), 0.62, 1)
-end
-updateResponsiveScale()
-if workspace.CurrentCamera then
-	workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(updateResponsiveScale)
-end
-
-local mainStroke = addStroke(main, Color3.new(1, 1, 1), 1.8, 0.1)
-local strokeGrad = Instance.new("UIGradient")
-strokeGrad.Parent = mainStroke
-
+-- Слой снежинок внутри окна
 local snowLayer = Instance.new("Frame")
 snowLayer.Name = "SnowLayer"
 snowLayer.Size = UDim2.fromScale(1, 1)
@@ -370,96 +222,29 @@ snowLayer.ZIndex = 1
 snowLayer.Parent = main
 
 local flakes = {}
-for i = 1, 28 do
-	local sz = math.random(2, 5)
+for i = 1, 22 do
+	local sz = math.random(3, 6)
 	local f = Instance.new("Frame")
 	f.Size = UDim2.fromOffset(sz, sz)
 	f.Position = UDim2.new(math.random(), 0, math.random(), 0)
-	f.BackgroundColor3 = Color3.fromRGB(255, 244, 250)
-	f.BackgroundTransparency = math.random(28, 68) / 100
+	f.BackgroundColor3 = Color3.fromRGB(255, 240, 248)
+	f.BackgroundTransparency = math.random(25, 65) / 100
 	f.BorderSizePixel = 0
 	f.ZIndex = 1
 	f.Parent = snowLayer
 	addCorner(f, sz)
+
 	table.insert(flakes, {
 		obj = f,
 		x = math.random(),
 		y = math.random(),
-		speed = math.random(10, 24) / 100,
-		drift = math.random(-7, 7) / 100,
+		speed = (math.random(12, 28) / 100),
+		drift = (math.random(-8, 8) / 100),
 		phase = math.random() * math.pi * 2,
 	})
 end
-local topBar = Instance.new("Frame")
-topBar.Size = UDim2.new(1, -24, 0, 42)
-topBar.Position = UDim2.fromOffset(12, 10)
-topBar.BackgroundTransparency = 1
-topBar.ZIndex = 3
-topBar.Parent = main
-
-local titleLabel = Instance.new("TextLabel")
-titleLabel.Size = UDim2.new(0.55, 0, 1, 0)
-titleLabel.BackgroundTransparency = 1
-titleLabel.Font = Enum.Font.GothamBold
-titleLabel.TextSize = 18
-titleLabel.TextXAlignment = Enum.TextXAlignment.Left
-titleLabel.TextColor3 = Color3.fromRGB(255, 246, 251)
-titleLabel.ZIndex = 3
-titleLabel.Parent = topBar
-
-local timerToggleBtn = Instance.new("TextButton")
-timerToggleBtn.Size = UDim2.fromOffset(82, 30)
-timerToggleBtn.Position = UDim2.new(1, -166, 0.5, -15)
-timerToggleBtn.Font = Enum.Font.GothamBold
-timerToggleBtn.TextSize = 12
-timerToggleBtn.Text = "00:00"
-timerToggleBtn.TextColor3 = Color3.fromRGB(255, 248, 252)
-timerToggleBtn.ZIndex = 3
-timerToggleBtn.Parent = topBar
-addCorner(timerToggleBtn, 9)
-attachPressAnim(timerToggleBtn)
-
-local timerResetBtn = Instance.new("TextButton")
-timerResetBtn.Size = UDim2.fromOffset(32, 30)
-timerResetBtn.Position = UDim2.new(1, -78, 0.5, -15)
-timerResetBtn.Font = Enum.Font.GothamBold
-timerResetBtn.TextSize = 13
-timerResetBtn.Text = "↺"
-timerResetBtn.TextColor3 = Color3.fromRGB(255, 248, 252)
-timerResetBtn.ZIndex = 3
-timerResetBtn.Parent = topBar
-addCorner(timerResetBtn, 9)
-attachPressAnim(timerResetBtn)
-
-local minBtn = Instance.new("TextButton")
-minBtn.Size = UDim2.fromOffset(38, 30)
-minBtn.Position = UDim2.new(1, -38, 0.5, -15)
-minBtn.Font = Enum.Font.GothamBold
-minBtn.TextSize = 20
-minBtn.Text = "−"
-minBtn.TextColor3 = Color3.fromRGB(255, 248, 252)
-minBtn.ZIndex = 3
-minBtn.Parent = topBar
-addCorner(minBtn, 9)
-attachPressAnim(minBtn)
-
-timerToggleBtn.MouseButton1Click:Connect(function()
-	state.timerRunning = not state.timerRunning
-end)
-timerResetBtn.MouseButton1Click:Connect(function()
-	state.timerRunning = false
-	state.timerElapsed = 0
-end)
 
 RunService.RenderStepped:Connect(function(dt)
-	strokeGrad.Rotation = (strokeGrad.Rotation + dt * 44) % 360
-
-	if state.timerRunning then
-		state.timerElapsed = state.timerElapsed + dt
-	end
-	local totalSec = math.floor(state.timerElapsed)
-	timerToggleBtn.Text = string.format("%02d:%02d", math.floor(totalSec / 60), totalSec % 60)
-
 	snowLayer.Visible = state.snowEnabled and main.Visible
 	if not snowLayer.Visible then
 		return
@@ -467,7 +252,7 @@ RunService.RenderStepped:Connect(function(dt)
 	local now = os.clock()
 	for _, fl in ipairs(flakes) do
 		fl.y = fl.y + fl.speed * dt
-		fl.x = fl.x + math.sin(now * 1.3 + fl.phase) * 0.014 * dt + fl.drift * 0.04 * dt
+		fl.x = fl.x + math.sin(now * 1.4 + fl.phase) * 0.015 * dt + fl.drift * 0.05 * dt
 		if fl.y > 1.04 then
 			fl.y = -0.04
 			fl.x = math.random()
@@ -481,45 +266,69 @@ RunService.RenderStepped:Connect(function(dt)
 	end
 end)
 
+local header = Instance.new("Frame")
+header.Size = UDim2.new(1, -28, 0, 42)
+header.Position = UDim2.fromOffset(14, 10)
+header.BackgroundTransparency = 1
+header.ZIndex = 2
+header.Parent = main
+
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Size = UDim2.new(1, -50, 1, 0)
+titleLabel.BackgroundTransparency = 1
+titleLabel.Font = Enum.Font.GothamBold
+titleLabel.TextSize = 18
+titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+titleLabel.TextColor3 = Color3.fromRGB(255, 246, 251)
+titleLabel.ZIndex = 2
+titleLabel.Parent = header
+
+local minBtn = Instance.new("TextButton")
+minBtn.Size = UDim2.fromOffset(38, 32)
+minBtn.Position = UDim2.new(1, -38, 0.5, -16)
+minBtn.Font = Enum.Font.GothamBold
+minBtn.TextSize = 20
+minBtn.Text = "−"
+minBtn.TextColor3 = Color3.fromRGB(255, 246, 251)
+minBtn.ZIndex = 2
+minBtn.Parent = header
+addCorner(minBtn, 10)
+attachPressAnim(minBtn)
+
 local restoreBtn = Instance.new("TextButton")
-restoreBtn.Size = UDim2.fromOffset(106, 38)
+restoreBtn.Size = UDim2.fromOffset(102, 38)
 restoreBtn.Position = UDim2.new(0, 16, 0.5, -19)
 restoreBtn.Font = Enum.Font.GothamBold
 restoreBtn.TextSize = 14
-restoreBtn.TextColor3 = Color3.fromRGB(255, 248, 252)
+restoreBtn.TextColor3 = Color3.fromRGB(255, 246, 251)
 restoreBtn.Visible = false
 restoreBtn.Active = true
 restoreBtn.Draggable = true
 restoreBtn.Parent = gui
 addCorner(restoreBtn, 19)
-local restoreStroke = addStroke(restoreBtn, THEMES[1].stroke, 1.4, 0.16)
+local restoreStroke = addStroke(restoreBtn, THEMES[1].stroke, 1.3, 0.2)
 attachPressAnim(restoreBtn)
 
-local sidebar = Instance.new("ScrollingFrame")
-sidebar.Size = UDim2.new(0, 136, 1, -72)
-sidebar.Position = UDim2.fromOffset(12, 58)
-sidebar.BorderSizePixel = 0
-sidebar.ScrollBarThickness = 2
-sidebar.AutomaticCanvasSize = Enum.AutomaticSize.Y
-sidebar.CanvasSize = UDim2.new(0, 0, 0, 0)
-sidebar.ZIndex = 2
-sidebar.Parent = main
-addCorner(sidebar, 13)
+local tabStrip = Instance.new("ScrollingFrame")
+tabStrip.Size = UDim2.new(1, -28, 0, 36)
+tabStrip.Position = UDim2.fromOffset(14, 56)
+tabStrip.BackgroundTransparency = 1
+tabStrip.BorderSizePixel = 0
+tabStrip.ScrollBarThickness = 0
+tabStrip.ScrollingDirection = Enum.ScrollingDirection.X
+tabStrip.AutomaticCanvasSize = Enum.AutomaticSize.X
+tabStrip.CanvasSize = UDim2.new(0, 0, 0, 0)
+tabStrip.ZIndex = 2
+tabStrip.Parent = main
 
-local sidePad = Instance.new("UIPadding")
-sidePad.PaddingTop = UDim.new(0, 6)
-sidePad.PaddingBottom = UDim.new(0, 6)
-sidePad.PaddingLeft = UDim.new(0, 6)
-sidePad.PaddingRight = UDim.new(0, 6)
-sidePad.Parent = sidebar
-
-local sideLayout = Instance.new("UIListLayout")
-sideLayout.Padding = UDim.new(0, 5)
-sideLayout.Parent = sidebar
+local tabLayout = Instance.new("UIListLayout")
+tabLayout.FillDirection = Enum.FillDirection.Horizontal
+tabLayout.Padding = UDim.new(0, 6)
+tabLayout.Parent = tabStrip
 
 local contentHolder = Instance.new("Frame")
-contentHolder.Size = UDim2.new(1, -172, 1, -72)
-contentHolder.Position = UDim2.fromOffset(158, 58)
+contentHolder.Size = UDim2.new(1, -28, 1, -114)
+contentHolder.Position = UDim2.fromOffset(14, 100)
 contentHolder.BackgroundTransparency = 1
 contentHolder.ClipsDescendants = true
 contentHolder.ZIndex = 2
@@ -527,6 +336,7 @@ contentHolder.Parent = main
 
 local pageScroll = Instance.new("ScrollingFrame")
 pageScroll.Size = UDim2.fromScale(1, 1)
+pageScroll.Position = UDim2.fromOffset(0, 0)
 pageScroll.BackgroundTransparency = 1
 pageScroll.BorderSizePixel = 0
 pageScroll.ScrollBarThickness = 4
@@ -538,42 +348,7 @@ pageScroll.Parent = contentHolder
 local pageLayout = Instance.new("UIListLayout")
 pageLayout.Padding = UDim.new(0, 8)
 pageLayout.Parent = pageScroll
-
-local toastFrame = Instance.new("Frame")
-toastFrame.Size = UDim2.new(0.68, 0, 0, 32)
-toastFrame.Position = UDim2.new(0.32, -14, 1, 10)
-toastFrame.ZIndex = 6
-toastFrame.Parent = main
-addCorner(toastFrame, 10)
-
-local toastLbl = Instance.new("TextLabel")
-toastLbl.Size = UDim2.new(1, -16, 1, 0)
-toastLbl.Position = UDim2.fromOffset(8, 0)
-toastLbl.BackgroundTransparency = 1
-toastLbl.Font = Enum.Font.GothamSemibold
-toastLbl.TextSize = 12
-toastLbl.TextColor3 = Color3.fromRGB(255, 250, 253)
-toastLbl.ZIndex = 6
-toastLbl.Parent = toastFrame
-
-local toastSeq = 0
-local function showToast(msg)
-	toastSeq = toastSeq + 1
-	local mySeq = toastSeq
-	toastLbl.Text = msg
-	TweenService:Create(toastFrame, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
-		Position = UDim2.new(0.32, -14, 1, -42),
-	}):Play()
-	task.delay(1.9, function()
-		if toastSeq == mySeq and toastFrame.Parent then
-			TweenService:Create(toastFrame, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
-				Position = UDim2.new(0.32, -14, 1, 10),
-			}):Play()
-		end
-	end)
-end
 local tabButtons = {}
-local tabBars = {}
 
 local function makeCard(height, color)
 	local card = Instance.new("Frame")
@@ -587,7 +362,7 @@ end
 
 local function makeSmallBtn(parent, text, color, width, pos)
 	local b = Instance.new("TextButton")
-	b.Size = UDim2.fromOffset(width, 28)
+	b.Size = UDim2.fromOffset(width, 30)
 	b.Position = pos
 	b.BackgroundColor3 = color
 	b.Font = Enum.Font.GothamSemibold
@@ -608,7 +383,7 @@ local function switchTabAnimated(tabId)
 		return
 	end
 	state.activeTab = tabId
-	pageScroll.Position = UDim2.fromOffset(16, 0)
+	pageScroll.Position = UDim2.fromOffset(18, 0)
 	renderPage()
 	TweenService:Create(
 		pageScroll,
@@ -619,71 +394,37 @@ end
 
 for _, tabId in ipairs(TAB_ORDER) do
 	local b = Instance.new("TextButton")
-	b.Size = UDim2.new(1, 0, 0, 32)
+	b.Size = UDim2.fromOffset(82, 34)
 	b.Font = Enum.Font.GothamSemibold
 	b.TextSize = 12
 	b.TextColor3 = Color3.fromRGB(255, 246, 251)
 	b.ZIndex = 2
-	b.Parent = sidebar
-	addCorner(b, 9)
+	b.Parent = tabStrip
+	addCorner(b, 10)
 	attachPressAnim(b)
-
-	local bar = Instance.new("Frame")
-	bar.Size = UDim2.fromOffset(3, 18)
-	bar.Position = UDim2.new(0, 4, 0.5, -9)
-	bar.BorderSizePixel = 0
-	bar.ZIndex = 3
-	bar.Parent = b
-	addCorner(bar, 2)
-
 	b.MouseButton1Click:Connect(function()
 		switchTabAnimated(tabId)
 	end)
 	tabButtons[tabId] = b
-	tabBars[tabId] = bar
 end
 
 renderPage = function()
 	local t = TEXT[state.lang]
 	local theme = THEMES[state.themeIndex]
-	local alpha = BG_TRANSPARENCIES[state.bgAlphaIndex]
-	local mw, mh = getMenuSize()
 
-	updateResponsiveScale()
-	if not state.hidden then
-		TweenService:Create(main, TweenInfo.new(0.2), {
-			Size = UDim2.fromOffset(mw, mh),
-			BackgroundColor3 = theme.bg,
-			BackgroundTransparency = alpha,
-		}):Play()
-	end
-
-	sidebar.BackgroundColor3 = theme.sidebar
-	sidebar.BackgroundTransparency = math.clamp(alpha * 0.7, 0, 0.25)
-	strokeGrad.Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0, theme.accent),
-		ColorSequenceKeypoint.new(0.5, theme.accentSoft),
-		ColorSequenceKeypoint.new(1, theme.accent),
-	})
-
-	timerToggleBtn.BackgroundColor3 = theme.panel
-	timerResetBtn.BackgroundColor3 = theme.panel
+	TweenService:Create(main, TweenInfo.new(0.2), { BackgroundColor3 = theme.bg }):Play()
+	mainStroke.Color = theme.stroke
 	minBtn.BackgroundColor3 = theme.panel
-	toastFrame.BackgroundColor3 = theme.accent
 	restoreBtn.BackgroundColor3 = theme.accent
 	restoreStroke.Color = theme.stroke
 	restoreBtn.Text = t.openBtn
 	titleLabel.Text = t.title
 
 	for _, tabId in ipairs(TAB_ORDER) do
-		local active = (state.activeTab == tabId)
 		local btn = tabButtons[tabId]
 		btn.Text = t.tabs[tabId]
-		tabBars[tabId].Visible = active
-		tabBars[tabId].BackgroundColor3 = Color3.fromRGB(255, 248, 252)
-		TweenService:Create(btn, TweenInfo.new(0.18), {
-			BackgroundColor3 = active and theme.accent or theme.panel,
-		}):Play()
+		local targetColor = (state.activeTab == tabId) and theme.accent or theme.panel
+		TweenService:Create(btn, TweenInfo.new(0.18), { BackgroundColor3 = targetColor }):Play()
 	end
 
 	for _, child in ipairs(pageScroll:GetChildren()) do
@@ -693,305 +434,152 @@ renderPage = function()
 	end
 
 	if state.activeTab == "codes" then
-		local bar = makeCard(40, theme.panelAlt)
-		makeSmallBtn(bar, state.hideUsedCodes and t.hideUsedOn or t.hideUsedOff, theme.accent, 166, UDim2.fromOffset(8, 6)).MouseButton1Click:Connect(function()
-			state.hideUsedCodes = not state.hideUsedCodes
-			renderPage()
-		end)
-		makeSmallBtn(bar, t.copyAllUnused, theme.panel, 132, UDim2.fromOffset(182, 6)).MouseButton1Click:Connect(function()
-			local list = {}
-			for _, e in ipairs(CODES) do
-				if not state.usedCodes[e.code] then
-					table.insert(list, e.code)
-				end
-			end
-			if #list == 0 then
-				showToast(t.noUnusedToast)
-				return
-			end
-			local joined = table.concat(list, ", ")
-			if typeof(setclipboard) == "function" then
-				pcall(setclipboard, joined)
-			end
-			showToast(t.copiedToast .. tostring(#list))
-		end)
-
 		for _, entry in ipairs(CODES) do
-			local isUsed = state.usedCodes[entry.code] == true
-			if not (state.hideUsedCodes and isUsed) then
-				local card = makeCard(56, theme.panel)
+			local card = makeCard(56, theme.panel)
 
-				local codeBox = Instance.new("TextBox")
-				codeBox.Size = UDim2.new(0.45, -12, 0, 22)
-				codeBox.Position = UDim2.fromOffset(12, 7)
-				codeBox.BackgroundTransparency = 1
-				codeBox.ClearTextOnFocus = false
-				codeBox.TextEditable = false
-				codeBox.Font = Enum.Font.GothamBold
-				codeBox.TextSize = 14
-				codeBox.TextXAlignment = Enum.TextXAlignment.Left
-				codeBox.TextColor3 = theme.accentSoft
-				codeBox.Text = entry.code
-				codeBox.ZIndex = 3
-				codeBox.Parent = card
+			local codeBox = Instance.new("TextBox")
+			codeBox.Size = UDim2.new(0.45, -12, 0, 22)
+			codeBox.Position = UDim2.fromOffset(12, 7)
+			codeBox.BackgroundTransparency = 1
+			codeBox.ClearTextOnFocus = false
+			codeBox.TextEditable = false
+			codeBox.Font = Enum.Font.GothamBold
+			codeBox.TextSize = 14
+			codeBox.TextXAlignment = Enum.TextXAlignment.Left
+			codeBox.TextColor3 = theme.accentSoft
+			codeBox.Text = entry.code
+			codeBox.ZIndex = 3
+			codeBox.Parent = card
 
-				local rewardLbl = Instance.new("TextLabel")
-				rewardLbl.Size = UDim2.new(0.55, -12, 0, 18)
-				rewardLbl.Position = UDim2.fromOffset(12, 30)
-				rewardLbl.BackgroundTransparency = 1
-				rewardLbl.Font = Enum.Font.Gotham
-				rewardLbl.TextSize = 11
-				rewardLbl.TextXAlignment = Enum.TextXAlignment.Left
-				rewardLbl.TextColor3 = Color3.fromRGB(240, 224, 234)
-				rewardLbl.Text = (state.lang == "ru") and entry.rewardRu or entry.rewardEn
-				rewardLbl.ZIndex = 3
-				rewardLbl.Parent = card
+			local rewardLbl = Instance.new("TextLabel")
+			rewardLbl.Size = UDim2.new(0.55, -12, 0, 18)
+			rewardLbl.Position = UDim2.fromOffset(12, 30)
+			rewardLbl.BackgroundTransparency = 1
+			rewardLbl.Font = Enum.Font.Gotham
+			rewardLbl.TextSize = 11
+			rewardLbl.TextXAlignment = Enum.TextXAlignment.Left
+			rewardLbl.TextColor3 = Color3.fromRGB(240, 224, 234)
+			rewardLbl.Text = (state.lang == "ru") and entry.rewardRu or entry.rewardEn
+			rewardLbl.ZIndex = 3
+			rewardLbl.Parent = card
 
-				makeSmallBtn(card, t.copy, theme.accent, 68, UDim2.new(1, -158, 0.5, -14)).MouseButton1Click:Connect(function()
-					if typeof(setclipboard) == "function" then
-						pcall(setclipboard, entry.code)
-					else
-						codeBox:CaptureFocus()
-						codeBox.SelectionStart = 1
-						codeBox.CursorPosition = #entry.code + 1
+			local copyBtn = makeSmallBtn(card, t.copy, theme.accent, 74, UDim2.new(1, -166, 0.5, -15))
+			copyBtn.MouseButton1Click:Connect(function()
+				if typeof(setclipboard) == "function" then
+					pcall(setclipboard, entry.code)
+				else
+					codeBox:CaptureFocus()
+					codeBox.SelectionStart = 1
+					codeBox.CursorPosition = #entry.code + 1
+				end
+				copyBtn.Text = t.copied
+				task.delay(1.1, function()
+					if copyBtn.Parent then
+						copyBtn.Text = TEXT[state.lang].copy
 					end
-					showToast(TEXT[state.lang].copiedToast .. entry.code)
 				end)
+			end)
 
-				makeSmallBtn(
-					card,
-					isUsed and t.used or t.notUsed,
-					isUsed and theme.panelAlt or theme.accent,
-					80,
-					UDim2.new(1, -84, 0.5, -14)
-				).MouseButton1Click:Connect(function()
-					state.usedCodes[entry.code] = not state.usedCodes[entry.code]
-					renderPage()
-				end)
-			end
+			local isUsed = state.usedCodes[entry.code] == true
+			local usedBtn = makeSmallBtn(
+				card,
+				isUsed and t.used or t.notUsed,
+				isUsed and theme.panelAlt or theme.accent,
+				82,
+				UDim2.new(1, -88, 0.5, -15)
+			)
+			usedBtn.MouseButton1Click:Connect(function()
+				state.usedCodes[entry.code] = not state.usedCodes[entry.code]
+				renderPage()
+			end)
 		end
 
 	elseif state.activeTab == "styles" then
-		local tools = makeCard(42, theme.panelAlt)
-		local searchBox = Instance.new("TextBox")
-		searchBox.Size = UDim2.new(1, -124, 0, 28)
-		searchBox.Position = UDim2.fromOffset(8, 7)
-		searchBox.BackgroundColor3 = theme.panel
-		searchBox.ClearTextOnFocus = false
-		searchBox.Font = Enum.Font.Gotham
-		searchBox.TextSize = 12
-		searchBox.TextXAlignment = Enum.TextXAlignment.Left
-		searchBox.TextColor3 = Color3.fromRGB(255, 246, 251)
-		searchBox.PlaceholderText = t.searchStyle
-		searchBox.Text = state.styleFilter
-		searchBox.ZIndex = 3
-		searchBox.Parent = tools
-		addCorner(searchBox, 8)
-		searchBox.FocusLost:Connect(function()
-			if state.styleFilter ~= searchBox.Text then
-				state.styleFilter = searchBox.Text
-				renderPage()
-			end
-		end)
-
-		makeSmallBtn(tools, t.testRoll, theme.accent, 102, UDim2.new(1, -108, 0.5, -14)).MouseButton1Click:Connect(function()
-			local res = rollStyleOnce()
-			state.lastRollText = res
-			showToast(t.lastRoll .. res)
-			renderPage()
-		end)
-
-		if state.lastRollText ~= "" then
-			local rollCard = makeCard(32, theme.panel)
-			local rLbl = Instance.new("TextLabel")
-			rLbl.Size = UDim2.new(1, -24, 1, 0)
-			rLbl.Position = UDim2.fromOffset(12, 0)
-			rLbl.BackgroundTransparency = 1
-			rLbl.Font = Enum.Font.GothamBold
-			rLbl.TextSize = 12
-			rLbl.TextXAlignment = Enum.TextXAlignment.Left
-			rLbl.TextColor3 = theme.accentSoft
-			rLbl.Text = t.lastRoll .. state.lastRollText
-			rLbl.ZIndex = 3
-			rLbl.Parent = rollCard
-		end
-
-		local q = string.lower(state.styleFilter)
-		for _, sc in ipairs(STYLE_CARDS) do
-			local nm = (state.lang == "ru") and sc.nameRu or sc.nameEn
-			local stText = (state.lang == "ru") and sc.statsRu or sc.statsEn
-			if q == "" or string.find(string.lower(nm .. " " .. stText), q, 1, true) then
-				local card = makeCard(68, theme.panelAlt)
-				local h = Instance.new("TextLabel")
-				h.Size = UDim2.new(1, -24, 0, 22)
-				h.Position = UDim2.fromOffset(12, 6)
-				h.BackgroundTransparency = 1
-				h.Font = Enum.Font.GothamBold
-				h.TextSize = 13
-				h.TextXAlignment = Enum.TextXAlignment.Left
-				h.TextColor3 = theme.accentSoft
-				h.Text = nm
-				h.ZIndex = 3
-				h.Parent = card
-
-				local st = Instance.new("TextLabel")
-				st.Size = UDim2.new(1, -24, 0, 36)
-				st.Position = UDim2.fromOffset(12, 26)
-				st.BackgroundTransparency = 1
-				st.Font = Enum.Font.Gotham
-				st.TextSize = 11
-				st.TextWrapped = true
-				st.TextXAlignment = Enum.TextXAlignment.Left
-				st.TextColor3 = Color3.fromRGB(252, 238, 246)
-				st.Text = stText
-				st.ZIndex = 3
-				st.Parent = card
-			end
-		end
-
 		for _, info in ipairs(STYLES_INFO) do
-			local joined = table.concat(info.list, ", ")
-			if q == "" or string.find(string.lower(info.tier .. " " .. info.rarity .. " " .. joined), q, 1, true) then
-				local card = makeCard(56, theme.panel)
-				local top = Instance.new("TextLabel")
-				top.Size = UDim2.new(1, -24, 0, 20)
-				top.Position = UDim2.fromOffset(12, 5)
-				top.BackgroundTransparency = 1
-				top.Font = Enum.Font.GothamBold
-				top.TextSize = 13
-				top.TextXAlignment = Enum.TextXAlignment.Left
-				top.TextColor3 = theme.accentSoft
-				local ch = (state.lang == "ru") and info.chanceRu or info.chanceEn
-				top.Text = "[" .. info.tier .. "]  " .. info.rarity .. "  •  " .. ch
-				top.ZIndex = 3
-				top.Parent = card
+			local card = makeCard(50, theme.panel)
+			local top = Instance.new("TextLabel")
+			top.Size = UDim2.new(1, -24, 0, 22)
+			top.Position = UDim2.fromOffset(12, 5)
+			top.BackgroundTransparency = 1
+			top.Font = Enum.Font.GothamBold
+			top.TextSize = 13
+			top.TextXAlignment = Enum.TextXAlignment.Left
+			top.TextColor3 = theme.accentSoft
+			top.Text = info.rarity .. "  •  " .. info.chance
+			top.ZIndex = 3
+			top.Parent = card
 
-				local desc = Instance.new("TextLabel")
-				desc.Size = UDim2.new(1, -24, 0, 28)
-				desc.Position = UDim2.fromOffset(12, 24)
-				desc.BackgroundTransparency = 1
-				desc.Font = Enum.Font.Gotham
-				desc.TextSize = 11
-				desc.TextWrapped = true
-				desc.TextXAlignment = Enum.TextXAlignment.Left
-				desc.TextColor3 = Color3.fromRGB(246, 232, 240)
-				desc.Text = joined
-				desc.ZIndex = 3
-				desc.Parent = card
-			end
+			local desc = Instance.new("TextLabel")
+			desc.Size = UDim2.new(1, -24, 0, 18)
+			desc.Position = UDim2.fromOffset(12, 26)
+			desc.BackgroundTransparency = 1
+			desc.Font = Enum.Font.Gotham
+			desc.TextSize = 12
+			desc.TextXAlignment = Enum.TextXAlignment.Left
+			desc.TextColor3 = Color3.fromRGB(246, 232, 240)
+			desc.Text = (state.lang == "ru") and info.descRu or info.descEn
+			desc.ZIndex = 3
+			desc.Parent = card
 		end
 
 	elseif state.activeTab == "pity" then
-		local function buildCounter(title, value, maxVal, applyDelta, onReset)
-			local card = makeCard(66, theme.panel)
+		local function buildCounter(title, value, maxVal, onPlus, onReset)
+			local card = makeCard(64, theme.panel)
 			local lbl = Instance.new("TextLabel")
-			lbl.Size = UDim2.new(1, -214, 0, 24)
+			lbl.Size = UDim2.new(1, -160, 0, 24)
 			lbl.Position = UDim2.fromOffset(12, 8)
 			lbl.BackgroundTransparency = 1
-            lbl.Font = Enum.Font.GothamSemibold
-lbl.TextSize = 12
-lbl.TextXAlignment = Enum.TextXAlignment.Left
-lbl.TextColor3 = Color3.fromRGB(255, 242, 249)
-lbl.Text = title .. ":  " .. tostring(value) .. " / " .. tostring(maxVal)
-lbl.ZIndex = 3
-lbl.Parent = card
-local barBg = Instance.new("Frame")
-barBg.Size = UDim2.new(1, -218, 0, 8)
-barBg.Position = UDim2.fromOffset(12, 42)
-barBg.BackgroundColor3 = theme.panelAlt
-barBg.ZIndex = 3
-barBg.Parent = card
-addCorner(barBg, 4)
-local barFill = Instance.new("Frame")
-barFill.Size = UDim2.new(math.clamp(value / maxVal, 0, 1), 0, 1, 0)
-barFill.BackgroundColor3 = theme.accent
-barFill.ZIndex = 3
-barFill.Parent = barBg
-addCorner(barFill, 4)
-makeSmallBtn(card, "-1", theme.panelAlt, 38, UDim2.new(1, -198, 0.5, -14)).MouseButton1Click:Connect(function()
-applyDelta(-1)
-end)
-makeSmallBtn(card, "+1", theme.accent, 40, UDim2.new(1, -154, 0.5, -14)).MouseButton1Click:Connect(function()
-applyDelta(1)
-end)
-makeSmallBtn(card, "+10", theme.accent, 44, UDim2.new(1, -108, 0.5, -14)).MouseButton1Click:Connect(function()
-applyDelta(10)
-end)
-makeSmallBtn(card, "↺", theme.panelAlt, 48, UDim2.new(1, -58, 0.5, -14)).MouseButton1Click:Connect(onReset)
-end
-buildCounter(t.godlyTitle, state.godlyPity, 50, function(d)
-state.godlyPity = math.clamp(state.godlyPity + d, 0, 50)
-renderPage()
-end, function()
-state.godlyPity = 0
-renderPage()
-end)
-buildCounter(t.secretTitle, state.secretPity, 100, function(d)
-state.secretPity = math.clamp(state.secretPity + d, 0, 100)
-renderPage()
-end, function()
-state.secretPity = 0
-renderPage()
-end)
-elseif state.activeTab == "stats" then
-local total = state.sessionWins + state.sessionLosses
-local wr = (total > 0) and math.floor((state.sessionWins / total) * 100) or 0
-local summary = makeCard(44, theme.panelAlt)
-local wrLbl = Instance.new("TextLabel")
-wrLbl.Size = UDim2.new(1, -140, 1, 0)
-wrLbl.Position = UDim2.fromOffset(12, 0)
-wrLbl.BackgroundTransparency = 1
-wrLbl.Font = Enum.Font.GothamBold
-wrLbl.TextSize = 13
-wrLbl.TextXAlignment = Enum.TextXAlignment.Left
-wrLbl.TextColor3 = theme.accentSoft
-wrLbl.Text = t.winrateLbl .. tostring(wr) .. "%"
-wrLbl.ZIndex = 3
-wrLbl.Parent = summary
-makeSmallBtn(summary, t.resetSession, theme.panel, 118, UDim2.new(1, -126, 0.5, -14)).MouseButton1Click:Connect(function()
-state.sessionWins = 0
-state.sessionLosses = 0
-state.sessionKOs = 0
-renderPage()
-end)
-local function statRow(labelText, val, applyDelta)
-local card = makeCard(46, theme.panel)
-local lbl = Instance.new("TextLabel")
-lbl.Size = UDim2.new(1, -120, 1, 0)
-lbl.Position = UDim2.fromOffset(12, 0)
-lbl.BackgroundTransparency = 1
-lbl.Font = Enum.Font.GothamSemibold
-lbl.TextSize = 13
-lbl.TextXAlignment = Enum.TextXAlignment.Left
-lbl.TextColor3 = Color3.fromRGB(255, 242, 249)
-lbl.Text = labelText .. ":  " .. tostring(val)
-lbl.ZIndex = 3
-lbl.Parent = card
-makeSmallBtn(card, "-1", theme.panelAlt, 42, UDim2.new(1, -104, 0.5, -14)).MouseButton1Click:Connect(function()
-applyDelta(-1)
-end)
-makeSmallBtn(card, "+1", theme.accent, 48, UDim2.new(1, -56, 0.5, -14)).MouseButton1Click:Connect(function()
-applyDelta(1)
-end)
-end
-statRow(t.winsLbl, state.sessionWins, function(d)
-state.sessionWins = math.max(0, state.sessionWins + d)
-renderPage()
-end)
-statRow(t.lossesLbl, state.sessionLosses, function(d)
-state.sessionLosses = math.max(0, state.sessionLosses + d)
-renderPage()
-end)
-statRow(t.koLbl, state.sessionKOs, function(d)
-state.sessionKOs = math.max(0, state.sessionKOs + d)
-renderPage()
-end)
-```lua
+			lbl.Font = Enum.Font.GothamSemibold
+			lbl.TextSize = 13
+			lbl.TextXAlignment = Enum.TextXAlignment.Left
+			lbl.TextColor3 = Color3.fromRGB(255, 242, 249)
+			lbl.Text = title .. ":  " .. tostring(value) .. " / " .. tostring(maxVal)
+			lbl.ZIndex = 3
+			lbl.Parent = card
+
+			local barBg = Instance.new("Frame")
+			barBg.Size = UDim2.new(1, -164, 0, 8)
+			barBg.Position = UDim2.fromOffset(12, 40)
+			barBg.BackgroundColor3 = theme.panelAlt
+			barBg.ZIndex = 3
+			barBg.Parent = card
+			addCorner(barBg, 4)
+
+			local barFill = Instance.new("Frame")
+			barFill.Size = UDim2.new(math.clamp(value / maxVal, 0, 1), 0, 1, 0)
+			barFill.BackgroundColor3 = theme.accent
+			barFill.ZIndex = 3
+			barFill.Parent = barBg
+			addCorner(barFill, 4)
+
+			local plusBtn = makeSmallBtn(card, t.plusOne, theme.accent, 54, UDim2.new(1, -138, 0.5, -15))
+			plusBtn.MouseButton1Click:Connect(onPlus)
+
+			local resetBtn = makeSmallBtn(card, t.reset, theme.panelAlt, 72, UDim2.new(1, -78, 0.5, -15))
+			resetBtn.MouseButton1Click:Connect(onReset)
+		end
+
+		buildCounter(t.godlyTitle, state.godlyPity, 50, function()
+			state.godlyPity = math.min(50, state.godlyPity + 1)
+			renderPage()
+		end, function()
+			state.godlyPity = 0
+			renderPage()
+		end)
+
+		buildCounter(t.secretTitle, state.secretPity, 100, function()
+			state.secretPity = math.min(100, state.secretPity + 1)
+			renderPage()
+		end, function()
+			state.secretPity = 0
+			renderPage()
+		end)
+
 	elseif state.activeTab == "controls" then
 		for _, row in ipairs(CONTROLS_INFO) do
 			local card = makeCard(38, theme.panel)
 			local keyLbl = Instance.new("TextLabel")
-			keyLbl.Size = UDim2.new(0.36, -10, 1, 0)
+			keyLbl.Size = UDim2.new(0.38, -10, 1, 0)
 			keyLbl.Position = UDim2.fromOffset(12, 0)
 			keyLbl.BackgroundTransparency = 1
 			keyLbl.Font = Enum.Font.GothamBold
@@ -1003,11 +591,11 @@ end)
 			keyLbl.Parent = card
 
 			local actionLbl = Instance.new("TextLabel")
-			actionLbl.Size = UDim2.new(0.64, -12, 1, 0)
-			actionLbl.Position = UDim2.new(0.36, 0, 0, 0)
+			actionLbl.Size = UDim2.new(0.62, -12, 1, 0)
+			actionLbl.Position = UDim2.new(0.38, 0, 0, 0)
 			actionLbl.BackgroundTransparency = 1
 			actionLbl.Font = Enum.Font.Gotham
-			actionLbl.TextSize = 11
+			actionLbl.TextSize = 12
 			actionLbl.TextXAlignment = Enum.TextXAlignment.Left
 			actionLbl.TextColor3 = Color3.fromRGB(250, 236, 244)
 			actionLbl.Text = (state.lang == "ru") and row.ru or row.en
@@ -1016,14 +604,16 @@ end)
 		end
 
 	elseif state.activeTab == "career" then
-		local card = makeCard(84, theme.panel)
+		local card = makeCard(86, theme.panel)
 		local rem = math.max(0, 30 - state.careerWins)
+		local status = (rem == 0) and t.careerReady or (t.careerLeft .. tostring(rem))
+
 		local title = Instance.new("TextLabel")
-		title.Size = UDim2.new(1, -172, 0, 22)
+		title.Size = UDim2.new(1, -160, 0, 24)
 		title.Position = UDim2.fromOffset(12, 10)
 		title.BackgroundTransparency = 1
 		title.Font = Enum.Font.GothamSemibold
-		title.TextSize = 12
+		title.TextSize = 13
 		title.TextXAlignment = Enum.TextXAlignment.Left
 		title.TextColor3 = Color3.fromRGB(255, 242, 249)
 		title.Text = t.careerTitle .. ":  " .. tostring(state.careerWins) .. " / 30"
@@ -1031,20 +621,20 @@ end)
 		title.Parent = card
 
 		local sub = Instance.new("TextLabel")
-		sub.Size = UDim2.new(1, -172, 0, 18)
+		sub.Size = UDim2.new(1, -160, 0, 18)
 		sub.Position = UDim2.fromOffset(12, 34)
 		sub.BackgroundTransparency = 1
 		sub.Font = Enum.Font.Gotham
-		sub.TextSize = 11
+		sub.TextSize = 12
 		sub.TextXAlignment = Enum.TextXAlignment.Left
 		sub.TextColor3 = theme.accentSoft
-		sub.Text = (rem == 0) and t.careerReady or (t.careerLeft .. tostring(rem))
+		sub.Text = status
 		sub.ZIndex = 3
 		sub.Parent = card
 
 		local barBg = Instance.new("Frame")
-		barBg.Size = UDim2.new(1, -176, 0, 8)
-		barBg.Position = UDim2.fromOffset(12, 60)
+		barBg.Size = UDim2.new(1, -164, 0, 8)
+		barBg.Position = UDim2.fromOffset(12, 62)
 		barBg.BackgroundColor3 = theme.panelAlt
 		barBg.ZIndex = 3
 		barBg.Parent = card
@@ -1057,160 +647,111 @@ end)
 		barFill.Parent = barBg
 		addCorner(barFill, 4)
 
-		makeSmallBtn(card, "-1", theme.panelAlt, 42, UDim2.new(1, -158, 0.5, -14)).MouseButton1Click:Connect(function()
-			state.careerWins = math.clamp(state.careerWins - 1, 0, 30)
+		local plusBtn = makeSmallBtn(card, t.plusOne, theme.accent, 54, UDim2.new(1, -138, 0.5, -15))
+		plusBtn.MouseButton1Click:Connect(function()
+			state.careerWins = math.min(30, state.careerWins + 1)
 			renderPage()
 		end)
-		makeSmallBtn(card, "+1", theme.accent, 46, UDim2.new(1, -110, 0.5, -14)).MouseButton1Click:Connect(function()
-			state.careerWins = math.clamp(state.careerWins + 1, 0, 30)
-			renderPage()
-		end)
-		makeSmallBtn(card, "↺", theme.panelAlt, 50, UDim2.new(1, -58, 0.5, -14)).MouseButton1Click:Connect(function()
+
+		local resetBtn = makeSmallBtn(card, t.reset, theme.panelAlt, 72, UDim2.new(1, -78, 0.5, -15))
+		resetBtn.MouseButton1Click:Connect(function()
 			state.careerWins = 0
 			renderPage()
 		end)
 
-	elseif state.activeTab == "notes" then
-		local top = makeCard(40, theme.panelAlt)
-		makeSmallBtn(top, t.clearNotes, theme.accent, 140, UDim2.fromOffset(8, 6)).MouseButton1Click:Connect(function()
-			state.notesText = ""
-			renderPage()
-		end)
-
-		local card = makeCard(196, theme.panel)
-		local box = Instance.new("TextBox")
-		box.Size = UDim2.new(1, -20, 1, -20)
-		box.Position = UDim2.fromOffset(10, 10)
-		box.BackgroundColor3 = theme.panelAlt
-		box.ClearTextOnFocus = false
-		box.MultiLine = true
-		box.TextWrapped = true
-		box.Font = Enum.Font.Gotham
-		box.TextSize = 13
-		box.TextXAlignment = Enum.TextXAlignment.Left
-		box.TextYAlignment = Enum.TextYAlignment.Top
-		box.TextColor3 = Color3.fromRGB(255, 245, 250)
-		box.PlaceholderText = t.notesHint
-		box.Text = state.notesText
-		box.ZIndex = 3
-		box.Parent = card
-		addCorner(box, 10)
-		box:GetPropertyChangedSignal("Text"):Connect(function()
-			state.notesText = box.Text
-		end)
-
 	elseif state.activeTab == "settings" then
 		local function addSetting(labelText, valueText, onClick)
-			local card = makeCard(44, theme.panel)
+			local card = makeCard(46, theme.panel)
 			local lbl = Instance.new("TextLabel")
 			lbl.Size = UDim2.new(0.54, -12, 1, 0)
-			lbl.Position = UDim2.fromOffset(12, 0)
-			lbl.BackgroundTransparency = 1
-			lbl.Font = Enum.Font.GothamMedium
-			lbl.TextSize = 12
-			lbl.TextXAlignment = Enum.TextXAlignment.Left
-			lbl.TextColor3 = Color3.fromRGB(255, 242, 249)
-			lbl.Text = labelText
-			lbl.ZIndex = 3
-			lbl.Parent = card
-			makeSmallBtn(card, valueText, theme.accent, 146, UDim2.new(1, -156, 0.5, -14)).MouseButton1Click:Connect(onClick)
-		end
-
-		addSetting(t.langLabel, (state.lang == "ru") and "Русский" or "English", function()
-			state.lang = (state.lang == "ru") and "en" or "ru"
-			renderPage()
-		end)
-		addSetting(t.themeLabel, (state.lang == "ru") and theme.nameRu or theme.nameEn, function()
-			state.themeIndex = (state.themeIndex % #THEMES) + 1
-			renderPage()
-		end)
-		addSetting(t.sizeLabel, state.compact and t.sizeCompact or t.sizeStd, function()
-			state.compact = not state.compact
-			renderPage()
-		end)
-		addSetting(t.keyLabel, state.waitingForKey and t.pressKey or state.toggleKey.Name, function()
-			state.waitingForKey = true
-			renderPage()
-		end)
-		addSetting(t.alphaLabel, tostring(math.floor(alpha * 100)) .. "%", function()
-			state.bgAlphaIndex = (state.bgAlphaIndex % #BG_TRANSPARENCIES) + 1
-			renderPage()
-		end)
-		addSetting(t.snowLabel, state.snowEnabled and t.on or t.off, function()
-			state.snowEnabled = not state.snowEnabled
-			renderPage()
-		end)
-		addSetting(t.soundLabel, state.soundEnabled and t.on or t.off, function()
-			state.soundEnabled = not state.soundEnabled
-			renderPage()
-		end)
-
-	elseif state.activeTab == "credits" then
-		for _, line in ipairs(t.creditsLines) do
-			local card = makeCard(42, theme.panel)
-			local lbl = Instance.new("TextLabel")
-			lbl.Size = UDim2.new(1, -24, 1, 0)
-			lbl.Position = UDim2.fromOffset(12, 0)
-			lbl.BackgroundTransparency = 1
-			lbl.Font = Enum.Font.GothamSemibold
-			lbl.TextSize = 13
-			lbl.TextXAlignment = Enum.TextXAlignment.Left
-			lbl.TextColor3 = theme.accentSoft
-			lbl.Text = line
-			lbl.ZIndex = 3
-			lbl.Parent = card
-		end
-	end
+            lbl.Position = UDim2.fromOffset(12, 0)
+lbl.BackgroundTransparency = 1
+lbl.Font = Enum.Font.GothamMedium
+lbl.TextSize = 13
+lbl.TextXAlignment = Enum.TextXAlignment.Left
+lbl.TextColor3 = Color3.fromRGB(255, 242, 249)
+lbl.Text = labelText
+lbl.ZIndex = 3
+lbl.Parent = card
+local b = makeSmallBtn(card, valueText, theme.accent, 152, UDim2.new(1, -164, 0.5, -15))
+b.MouseButton1Click:Connect(onClick)
 end
-
+addSetting(t.langLabel, (state.lang == "ru") and "Русский" or "English", function()
+state.lang = (state.lang == "ru") and "en" or "ru"
+renderPage()
+end)
+addSetting(t.themeLabel, (state.lang == "ru") and theme.nameRu or theme.nameEn, function()
+state.themeIndex = (state.themeIndex % #THEMES) + 1
+renderPage()
+end)
+addSetting(t.keyLabel, state.waitingForKey and t.pressKey or state.toggleKey.Name, function()
+state.waitingForKey = true
+renderPage()
+end)
+addSetting(t.snowLabel, state.snowEnabled and t.on or t.off, function()
+state.snowEnabled = not state.snowEnabled
+renderPage()
+end)
+elseif state.activeTab == "credits" then
+for _, line in ipairs(t.creditsLines) do
+local card = makeCard(42, theme.panel)
+local lbl = Instance.new("TextLabel")
+lbl.Size = UDim2.new(1, -24, 1, 0)
+lbl.Position = UDim2.fromOffset(12, 0)
+lbl.BackgroundTransparency = 1
+lbl.Font = Enum.Font.GothamSemibold
+lbl.TextSize = 13
+lbl.TextXAlignment = Enum.TextXAlignment.Left
+lbl.TextColor3 = theme.accentSoft
+lbl.Text = line
+lbl.ZIndex = 3
+lbl.Parent = card
+end
+end
+end
 local function setHidden(hidden)
-	state.hidden = hidden
-	local mw, mh = getMenuSize()
-	if hidden then
-		local tw = TweenService:Create(
-			main,
-			TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
-			{ Size = UDim2.fromOffset(mw, 0) }
-		)
-		tw:Play()
-		tw.Completed:Wait()
-		if state.hidden then
-			main.Visible = false
-			restoreBtn.Visible = true
-		end
-	else
-		restoreBtn.Visible = false
-		main.Size = UDim2.fromOffset(mw, 0)
-		main.Visible = true
-		TweenService:Create(
-			main,
-			TweenInfo.new(0.24, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
-			{ Size = UDim2.fromOffset(mw, mh) }
-		):Play()
-	end
+state.hidden = hidden
+if hidden then
+local tw = TweenService:Create(
+main,
+TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+{ Size = UDim2.fromOffset(MENU_W, 0) }
+)
+tw:Play()
+tw.Completed:Wait()
+if state.hidden then
+main.Visible = false
+restoreBtn.Visible = true
 end
-
+else
+restoreBtn.Visible = false
+main.Size = UDim2.fromOffset(MENU_W, 0)
+main.Visible = true
+TweenService:Create(
+main,
+TweenInfo.new(0.24, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+{ Size = UDim2.fromOffset(MENU_W, MENU_H) }
+):Play()
+end
+end
 minBtn.MouseButton1Click:Connect(function()
-	setHidden(true)
+setHidden(true)
 end)
-
 restoreBtn.MouseButton1Click:Connect(function()
-	setHidden(false)
+setHidden(false)
 end)
-
 UserInputService.InputBegan:Connect(function(input, gameProcessed)
-	if input.UserInputType ~= Enum.UserInputType.Keyboard then
-		return
-	end
-	if state.waitingForKey then
-		state.toggleKey = input.KeyCode
-		state.waitingForKey = false
-		renderPage()
-		return
-	end
-	if not gameProcessed and input.KeyCode == state.toggleKey then
-		setHidden(not state.hidden)
-	end
+if input.UserInputType ~= Enum.UserInputType.Keyboard then
+return
+end
+if state.waitingForKey then
+state.toggleKey = input.KeyCode
+state.waitingForKey = false
+renderPage()
+return
+end
+if not gameProcessed and input.KeyCode == state.toggleKey then
+setHidden(not state.hidden)
+end
 end)
-
 renderPage()
